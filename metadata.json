@@ -1,0 +1,6 @@
+{
+  "name": "Smart Agriculture & Technology Adoption — Chikhli Rural Field Study",
+  "description": "Field study and interactive decision-support platform on smart agriculture, digital soil classification, weather readiness, and rural technology adoption in Chikhli Rural, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
