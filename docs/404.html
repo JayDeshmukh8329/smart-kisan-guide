@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Agriculture &amp; Technology Adoption — Chikhli Rural Field Study</title>
+    <meta
+      name="description"
+      content="Field study and interactive decision-support platform on smart agriculture, digital soil classification, weather readiness, and rural technology adoption in Chikhli Rural, Maharashtra."
+    />
+    <meta property="og:title" content="Smart Agriculture & Technology Adoption — Chikhli Rural Field Study" />
+    <meta
+      property="og:description"
+      content="Field study and interactive decision-support platform on smart agriculture, digital soil classification, weather readiness, and rural technology adoption in Chikhli Rural, Maharashtra."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-Bk6Q03lI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D6jFRvP7.css">
+  </head>
+  <body class="bg-[#FAF9F5] text-[#1C1917] antialiased selection:bg-[#14532D] selection:text-white">
+    <div id="root"></div>
+    <script>
+      (function () {
+        function showMessage(title, detail) {
+          var root = document.getElementById('root');
+          if (!root || window.__APP_MOUNTED__) return;
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;background:#FAF9F5;color:#1C1917;">' +
+            '<div style="max-width:460px;width:100%;background:#fff;border:1px solid #E2DDD3;border-radius:12px;padding:24px;text-align:center;">' +
+            '<h1 style="margin:0 0 8px;font-size:20px;color:#14532D;">' + title + '</h1>' +
+            '<p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#57534E;">' + detail + '</p>' +
+            '<button onclick="location.reload()" style="padding:10px 18px;border:none;border-radius:8px;background:#14532D;color:#fff;font-weight:600;cursor:pointer;">Reload</button>' +
+            '</div></div>';
+        }
+
+        function checkRawRootFallback() {
+          if (window.__APP_MOUNTED__ || window.__FALLBACK_CHECKED__) return;
+          window.__FALLBACK_CHECKED__ = true;
+          if (location.pathname.indexOf('/docs') !== -1) {
+            showMessage('Kisan Smart Guide', 'Please refresh the page to load the latest application files.');
+            return;
+          }
+          fetch('./docs/index.html', { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('no docs');
+              return res.text();
+            })
+            .then(function (html) {
+              if (html.indexOf('./assets/') !== -1 && html.indexOf('/src/main.tsx') === -1) {
+                location.replace('./docs/' + location.search + location.hash);
+              } else {
+                showMessage('Kisan Smart Guide', 'Deploy the built dist/ or docs/ folder on GitHub Pages (or enable Settings → Pages → GitHub Actions).');
+              }
+            })
+            .catch(function () {
+              showMessage('Kisan Smart Guide', 'Deploy the built dist/ or docs/ folder on GitHub Pages (or enable Settings → Pages → GitHub Actions).');
+            });
+        }
+
+        window.__checkRawRootFallback = checkRawRootFallback;
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            if (!window.__APP_MOUNTED__) {
+              checkRawRootFallback();
+            }
+          }, 3500);
+        });
+      })();
+    </script>
+  </body>
+</html>
