@@ -13,6 +13,10 @@ import { ArrowRight, CloudSun, MapPin, Sprout } from 'lucide-react';
 import { ADOPTION_DATA, PROJECT_META } from '../data/projectData';
 import { TranslationBundle } from '../data/translations';
 import { ActiveSection, Language } from '../types';
+import IMG_HERO_FARM from '../assets/images/farm_hero_banner_1796401629024.jpg';
+import IMG_SOIL from '../assets/images/soil_rich_earth_1796401630131.jpg';
+import IMG_CLOUD from '../assets/images/weather_rain_cloud_1796401629144.jpg';
+import IMG_WATER from '../assets/images/water_drop_drip_1796401629372.jpg';
 import { ListenButton } from './ListenButton';
 import { PhotoPatch } from './PhotoPatch';
 
@@ -23,11 +27,6 @@ interface OverviewDashboardProps {
 }
 
 type AdoptionFilter = 'all' | 'before' | 'after';
-
-const IMG_HERO_FARM = '/src/assets/images/farm_hero_banner_1796401629024.jpg';
-const IMG_SOIL = '/src/assets/images/soil_rich_earth_1796401630131.jpg';
-const IMG_CLOUD = '/src/assets/images/weather_rain_cloud_1796401629144.jpg';
-const IMG_WATER = '/src/assets/images/water_drop_drip_1796401629372.jpg';
 
 export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({ lang, t, onNavigate }) => {
   const [adoptionFilter, setAdoptionFilter] = useState<AdoptionFilter>('all');

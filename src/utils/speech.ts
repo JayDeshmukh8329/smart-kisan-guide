@@ -7,12 +7,20 @@ const LANG_CODES: Record<Language, string> = {
 };
 
 export function isSpeechSupported(): boolean {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  return (
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof window.SpeechSynthesisUtterance !== 'undefined'
+  );
 }
 
 export function stopSpeaking(): void {
-  if (isSpeechSupported()) {
-    window.speechSynthesis.cancel();
+  try {
+    if (isSpeechSupported()) {
+      window.speechSynthesis.cancel();
+    }
+  } catch {
+    // Ignore speech synthesis errors on restricted browsers
   }
 }
 
@@ -26,21 +34,25 @@ export function speakText(
     return;
   }
 
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = LANG_CODES[lang];
-  utterance.rate = 0.92; // Slightly slower for easier comprehension
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new window.SpeechSynthesisUtterance(text);
+    utterance.lang = LANG_CODES[lang];
+    utterance.rate = 0.92;
 
-  const voices = window.speechSynthesis.getVoices();
-  const preferred =
-    voices.find((v) => v.lang.toLowerCase().startsWith(lang)) ||
-    voices.find((v) => v.lang.toLowerCase().includes('in'));
-  if (preferred) {
-    utterance.voice = preferred;
+    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    const preferred =
+      voices.find((v) => v.lang.toLowerCase().startsWith(lang)) ||
+      voices.find((v) => v.lang.toLowerCase().includes('in'));
+    if (preferred) {
+      utterance.voice = preferred;
+    }
+
+    utterance.onend = () => onEnd?.();
+    utterance.onerror = () => onEnd?.();
+
+    window.speechSynthesis.speak(utterance);
+  } catch {
+    onEnd?.();
   }
-
-  utterance.onend = () => onEnd?.();
-  utterance.onerror = () => onEnd?.();
-
-  window.speechSynthesis.speak(utterance);
 }

@@ -10,25 +10,17 @@ import {
   SoilConditionKey,
   SoilTypeKey,
 } from '../types';
-import {
-  DripIrrigationGraphic,
-  FloodWaterGraphic,
-  RainCloudGraphic,
-  SoilConditionGraphic,
-  SprinklerGraphic,
-  WaterDropGraphic,
-} from './AgriIcons';
+import { SoilConditionGraphic, WaterDropGraphic } from './AgriIcons';
 import { ListenButton } from './ListenButton';
 import { PhotoPatch } from './PhotoPatch';
+import IMG_SOIL from '../assets/images/soil_rich_earth_1796401630131.jpg';
+import IMG_WATER from '../assets/images/water_drop_drip_1796401629372.jpg';
+import IMG_CROP from '../assets/images/crop_spray_care_1796401630549.jpg';
 
 interface SoilClassificationHelperProps {
   lang: Language;
   t: TranslationBundle;
 }
-
-const IMG_SOIL = '/src/assets/images/soil_rich_earth_1796401630131.jpg';
-const IMG_WATER = '/src/assets/images/water_drop_drip_1796401629372.jpg';
-const IMG_CROP = '/src/assets/images/crop_spray_care_1796401630549.jpg';
 
 const SOIL_TYPES: { key: SoilTypeKey; swatch: string; emoji: string }[] = [
   { key: 'black_cotton', swatch: '#2C2623', emoji: '🪨' },

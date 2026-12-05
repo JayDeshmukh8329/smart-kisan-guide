@@ -10,6 +10,10 @@ import {
   FloodWaterGraphic,
   WaterDropGraphic,
 } from './AgriIcons';
+import IMG_SUN_CLEAR from '../assets/images/weather_sun_clear_1796401629098.jpg';
+import IMG_WATER_DROP from '../assets/images/water_drop_drip_1796401629372.jpg';
+import IMG_SOIL from '../assets/images/soil_rich_earth_1796401630131.jpg';
+import IMG_CROP_LEAF from '../assets/images/crop_spray_care_1796401630549.jpg';
 import { ListenButton } from './ListenButton';
 import { PhotoPatch } from './PhotoPatch';
 
@@ -17,11 +21,6 @@ interface WeatherMarketModuleProps {
   lang: Language;
   t: TranslationBundle;
 }
-
-const IMG_SUN_CLEAR = '/src/assets/images/weather_sun_clear_1796401629098.jpg';
-const IMG_WATER_DROP = '/src/assets/images/water_drop_drip_1796401629372.jpg';
-const IMG_SOIL = '/src/assets/images/soil_rich_earth_1796401630131.jpg';
-const IMG_CROP_LEAF = '/src/assets/images/crop_spray_care_1796401630549.jpg';
 
 const SCENARIOS: {
   key: WeatherScenarioKey;
